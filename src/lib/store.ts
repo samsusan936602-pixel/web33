@@ -30,13 +30,13 @@ const cartStorage: PersistStorage<CartState> = {
       return raw ? (JSON.parse(raw) as StorageValue<CartState>) : null;
     } catch {
       // A partial/corrupt browser cache must not prevent the storefront from rendering.
-      window.localStorage.removeItem(name);
+      try { window.localStorage.removeItem(name); } catch {}
       return null;
     }
   },
   setItem: (name, value) => {
     if (typeof window !== "undefined") {
-      window.localStorage.setItem(name, JSON.stringify(value));
+      try { window.localStorage.setItem(name, JSON.stringify(value)); } catch { /* Keep cart usable in memory when storage is blocked. */ }
     }
   },
   removeItem: (name) => {
@@ -117,8 +117,9 @@ export const useCartStore = create<CartState>()(
       },
     }),
     {
-      name: "detailforge-cart",
+      name: "chriszelvora-cart",
       storage: cartStorage,
+      partialize: (state) => ({ items: state.items }) as CartState,
       onRehydrateStorage: () => (state) => {
         state?.setHydrated();
       },

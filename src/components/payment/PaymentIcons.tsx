@@ -18,7 +18,7 @@ export default function PaymentIcons({ cardOnly = false }: PaymentIconsProps) {
     : paymentMethods;
 
   return (
-    <div className={`flex flex-wrap items-center ${cardOnly ? "justify-start gap-2" : "gap-1.5 sm:gap-2"}`} role="group" aria-label="Accepted payment methods">
+    <div className={`flex flex-wrap items-center ${cardOnly ? "justify-start gap-2" : "gap-1.5 sm:gap-2"}`} role="group" aria-label="Payment methods preview — payments not yet available">
       {visibleMethods.map((method) => (
         // SVG brand assets are sourced from Simple Icons and kept locally for reliable rendering.
         // eslint-disable-next-line @next/next/no-img-element

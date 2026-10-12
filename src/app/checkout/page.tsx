@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Check, ChevronRight, ChevronLeft } from "lucide-react";
 import { useCartStore } from "@/lib/store";
@@ -11,21 +10,11 @@ import PaymentIcons from "@/components/payment/PaymentIcons";
 
 const steps = ["Contact", "Shipping", "Payment", "Review"];
 
-function formatCardNumber(value: string) {
-  return value.replace(/\D/g, "").slice(0, 19).replace(/(.{4})/g, "$1 ").trim();
-}
-
-function formatCardExpiry(value: string) {
-  const digits = value.replace(/\D/g, "").slice(0, 4);
-  return digits.length > 2 ? `${digits.slice(0, 2)} / ${digits.slice(2)}` : digits;
-}
-
 export default function CheckoutPage() {
-  const router = useRouter();
-  const { items, clearCart, isCartHydrated, setHydrated } = useCartStore();
+  const { items, isCartHydrated, setHydrated } = useCartStore();
   const [step, setStep] = useState(0);
   const [form, setForm] = useState({
-    email: "", firstName: "", lastName: "", address: "", city: "", state: "", zip: "", country: "United States", phone: "", cardName: "", cardNumber: "", cardExpiry: "", cardCvc: "",
+    email: "", firstName: "", lastName: "", address: "", city: "", state: "", zip: "", country: "United States", phone: "",
   });
 
   useEffect(() => {
@@ -34,15 +23,12 @@ export default function CheckoutPage() {
 
   const subtotal = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
   const shipping = subtotal >= siteConfig.freeShippingThreshold ? 0 : 7.99;
-  const tax = subtotal * 0.08;
+  const tax = 0;
   const total = subtotal + shipping + tax;
 
   const handleNext = () => {
     if (step < steps.length - 1) setStep(step + 1);
-    else {
-      clearCart();
-      router.push("/checkout/confirmation");
-    }
+
   };
 
   const handleBack = () => {
@@ -71,7 +57,8 @@ export default function CheckoutPage() {
       <h1 className="text-3xl font-bold mb-2" style={{ fontFamily: "var(--font-display)" }}>Checkout</h1>
 
       {/* Steps */}
-      <div className="flex items-center gap-2 mb-8">
+      <p className="mb-6 text-sm text-[var(--color-text-muted)]">Online payments are opening soon. You can review your cart and checkout details; no order or charge will be created.</p>
+      <div className="flex flex-wrap items-center gap-2 mb-8">
         {steps.map((s, i) => (
           <div key={s} className="flex items-center gap-2">
             <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${i <= step ? "bg-[var(--color-primary)] text-white" : "bg-[var(--color-border)] text-[var(--color-text-muted)]"}`}>
@@ -86,14 +73,14 @@ export default function CheckoutPage() {
       <div className="grid md:grid-cols-3 gap-8">
         {/* Form */}
         <div className="md:col-span-2">
-          <div className="bg-white rounded-xl p-6 border border-[var(--color-border)]">
+          <form onSubmit={(event) => { event.preventDefault(); handleNext(); }} className="bg-white rounded-xl p-6 border border-[var(--color-border)]">
             <AnimatePresence mode="wait">
               {step === 0 && (
                 <motion.div key="contact" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
                   <h2 className="text-lg font-bold mb-4">Contact Information</h2>
                   <div className="space-y-3">
-                    <input type="email" placeholder="Email address" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full px-4 py-3 rounded-lg border border-[var(--color-border)] focus:outline-none focus:border-[var(--color-primary)]" />
-                    <input type="tel" placeholder="Phone number" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full px-4 py-3 rounded-lg border border-[var(--color-border)] focus:outline-none focus:border-[var(--color-primary)]" />
+                    <input type="email" aria-label="Email address" placeholder="Email address" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full px-4 py-3 rounded-lg border border-[var(--color-border)] focus:outline-none focus:border-[var(--color-primary)]" />
+                    <input type="tel" aria-label="Phone number" placeholder="Phone number" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full px-4 py-3 rounded-lg border border-[var(--color-border)] focus:outline-none focus:border-[var(--color-primary)]" />
                   </div>
                 </motion.div>
               )}
@@ -101,13 +88,13 @@ export default function CheckoutPage() {
                 <motion.div key="shipping" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
                   <h2 className="text-lg font-bold mb-4">Shipping Address</h2>
                   <div className="grid grid-cols-2 gap-3">
-                    <input placeholder="First name" required value={form.firstName} onChange={(e) => setForm({ ...form, firstName: e.target.value })} className="px-4 py-3 rounded-lg border border-[var(--color-border)] focus:outline-none focus:border-[var(--color-primary)]" />
-                    <input placeholder="Last name" required value={form.lastName} onChange={(e) => setForm({ ...form, lastName: e.target.value })} className="px-4 py-3 rounded-lg border border-[var(--color-border)] focus:outline-none focus:border-[var(--color-primary)]" />
-                    <input placeholder="Address" required value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} className="col-span-2 px-4 py-3 rounded-lg border border-[var(--color-border)] focus:outline-none focus:border-[var(--color-primary)]" />
-                    <input placeholder="City" required value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} className="px-4 py-3 rounded-lg border border-[var(--color-border)] focus:outline-none focus:border-[var(--color-primary)]" />
-                    <input placeholder="State" required value={form.state} onChange={(e) => setForm({ ...form, state: e.target.value })} className="px-4 py-3 rounded-lg border border-[var(--color-border)] focus:outline-none focus:border-[var(--color-primary)]" />
-                    <input placeholder="ZIP code" required value={form.zip} onChange={(e) => setForm({ ...form, zip: e.target.value })} className="px-4 py-3 rounded-lg border border-[var(--color-border)] focus:outline-none focus:border-[var(--color-primary)]" />
-                    <select value={form.country} onChange={(e) => setForm({ ...form, country: e.target.value })} className="px-4 py-3 rounded-lg border border-[var(--color-border)] focus:outline-none focus:border-[var(--color-primary)]">
+                    <input aria-label="First name" placeholder="First name" required value={form.firstName} onChange={(e) => setForm({ ...form, firstName: e.target.value })} className="px-4 py-3 rounded-lg border border-[var(--color-border)] focus:outline-none focus:border-[var(--color-primary)]" />
+                    <input aria-label="Last name" placeholder="Last name" required value={form.lastName} onChange={(e) => setForm({ ...form, lastName: e.target.value })} className="px-4 py-3 rounded-lg border border-[var(--color-border)] focus:outline-none focus:border-[var(--color-primary)]" />
+                    <input aria-label="Address" placeholder="Address" required value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} className="col-span-2 px-4 py-3 rounded-lg border border-[var(--color-border)] focus:outline-none focus:border-[var(--color-primary)]" />
+                    <input aria-label="City" placeholder="City" required value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} className="px-4 py-3 rounded-lg border border-[var(--color-border)] focus:outline-none focus:border-[var(--color-primary)]" />
+                    <input aria-label="State" placeholder="State" required value={form.state} onChange={(e) => setForm({ ...form, state: e.target.value })} className="px-4 py-3 rounded-lg border border-[var(--color-border)] focus:outline-none focus:border-[var(--color-primary)]" />
+                    <input aria-label="ZIP code" placeholder="ZIP code" required value={form.zip} onChange={(e) => setForm({ ...form, zip: e.target.value })} className="px-4 py-3 rounded-lg border border-[var(--color-border)] focus:outline-none focus:border-[var(--color-primary)]" />
+                    <select aria-label="Country" value={form.country} onChange={(e) => setForm({ ...form, country: e.target.value })} className="px-4 py-3 rounded-lg border border-[var(--color-border)] focus:outline-none focus:border-[var(--color-primary)]">
                       <option>United States</option>
                       <option>Canada</option>
                     </select>
@@ -115,70 +102,16 @@ export default function CheckoutPage() {
                 </motion.div>
               )}
               {step === 2 && (
-                <motion.div key="payment" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
-                  <div className="flex flex-col gap-3 border-b border-[var(--color-border)] pb-5 sm:flex-row sm:items-start sm:justify-between">
-                    <div>
-                      <h2 className="text-lg font-bold text-[var(--color-primary)]">Payment Details</h2>
-                      <p className="mt-1 text-sm leading-6 text-[var(--color-text-muted)]">Enter the card you&apos;d like to use for this order.</p>
-                    </div>
-                    <PaymentIcons cardOnly />
-                  </div>
-                  <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                    <label className="block sm:col-span-2">
-                      <span className="mb-2 block text-sm font-semibold text-[var(--color-primary)]">Card number</span>
-                      <input
-                        type="text"
-                        inputMode="numeric"
-                        autoComplete="cc-number"
-                        placeholder="1234 1234 1234 1234"
-                        maxLength={23}
-                        required
-                        value={form.cardNumber}
-                        onChange={(event) => setForm({ ...form, cardNumber: formatCardNumber(event.target.value) })}
-                        className="w-full rounded-lg border border-[var(--color-border)] px-4 py-3 text-[var(--color-primary)] outline-none transition focus:border-[var(--color-primary)]"
-                      />
-                    </label>
-                    <label className="block">
-                      <span className="mb-2 block text-sm font-semibold text-[var(--color-primary)]">Expiration date</span>
-                      <input
-                        type="text"
-                        inputMode="numeric"
-                        autoComplete="cc-exp"
-                        placeholder="MM / YY"
-                        maxLength={7}
-                        required
-                        value={form.cardExpiry}
-                        onChange={(event) => setForm({ ...form, cardExpiry: formatCardExpiry(event.target.value) })}
-                        className="w-full rounded-lg border border-[var(--color-border)] px-4 py-3 text-[var(--color-primary)] outline-none transition focus:border-[var(--color-primary)]"
-                      />
-                    </label>
-                    <label className="block">
-                      <span className="mb-2 block text-sm font-semibold text-[var(--color-primary)]">Security code</span>
-                      <input
-                        type="text"
-                        inputMode="numeric"
-                        autoComplete="cc-csc"
-                        placeholder="CVC"
-                        maxLength={4}
-                        required
-                        value={form.cardCvc}
-                        onChange={(event) => setForm({ ...form, cardCvc: event.target.value.replace(/\D/g, "") })}
-                        className="w-full rounded-lg border border-[var(--color-border)] px-4 py-3 text-[var(--color-primary)] outline-none transition focus:border-[var(--color-primary)]"
-                      />
-                    </label>
-                    <label className="block sm:col-span-2">
-                      <span className="mb-2 block text-sm font-semibold text-[var(--color-primary)]">Name on card</span>
-                      <input
-                        type="text"
-                        autoComplete="cc-name"
-                        placeholder="Name as it appears on card"
-                        required
-                        value={form.cardName}
-                        onChange={(event) => setForm({ ...form, cardName: event.target.value })}
-                        className="w-full rounded-lg border border-[var(--color-border)] px-4 py-3 text-[var(--color-primary)] outline-none transition focus:border-[var(--color-primary)]"
-                      />
-                    </label>
-                  </div>
+                <motion.div key="payment" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+                  <h2 className="text-lg font-bold mb-3">Payment Details</h2>
+                  <PaymentIcons />
+                  <p className="my-4 text-sm leading-6 text-[var(--color-text-muted)]">These payment options are displayed as a preview. Online payments are not yet available. Card details cannot be entered or saved.</p>
+                  <fieldset disabled className="grid gap-4 sm:grid-cols-2 opacity-60">
+                    <label className="sm:col-span-2 text-sm">Card number<input aria-label="Card number" disabled placeholder="•••• •••• •••• ••••" className="mt-2 w-full border rounded-lg p-3" /></label>
+                    <label className="text-sm">Expiration date<input disabled placeholder="MM / YY" className="mt-2 w-full border rounded-lg p-3" /></label>
+                    <label className="text-sm">Security code<input disabled placeholder="CVC" className="mt-2 w-full border rounded-lg p-3" /></label>
+                    <label className="sm:col-span-2 text-sm">Name on card<input disabled placeholder="Available when payments open" className="mt-2 w-full border rounded-lg p-3" /></label>
+                  </fieldset>
                 </motion.div>
               )}
               {step === 3 && (
@@ -201,7 +134,7 @@ export default function CheckoutPage() {
                     </div>
                   )}
                   <p className="text-xs text-[var(--color-text-muted)] mt-4">
-                    By placing your order, you agree to our Terms of Service and Privacy Policy.
+                    Payments are not open yet. Your cart remains saved in this browser. No order has been submitted and nothing has been charged.
                   </p>
                 </motion.div>
               )}
@@ -210,15 +143,15 @@ export default function CheckoutPage() {
             {/* Buttons */}
             <div className="flex justify-between mt-6">
               {step > 0 ? (
-                <button onClick={handleBack} className="btn-outline text-sm">
+                <button type="button" onClick={handleBack} className="btn-outline text-sm">
                   <ChevronLeft size={16} /> Back
                 </button>
               ) : <div />}
-              <button onClick={handleNext} className="btn-primary text-sm">
-                {step === steps.length - 1 ? "Place Order" : step === 2 ? "Review Order" : "Continue"} <ChevronRight size={16} />
+              <button type="submit" disabled={step === steps.length - 1} className="btn-primary text-sm disabled:opacity-60 disabled:cursor-not-allowed">
+                {step === steps.length - 1 ? "Payments Opening Soon" : step === 2 ? "Review Order" : "Continue"} <ChevronRight size={16} />
               </button>
             </div>
-          </div>
+          </form>
         </div>
 
         {/* Summary */}
@@ -228,10 +161,10 @@ export default function CheckoutPage() {
             <div className="space-y-2 text-sm mb-4">
               <div className="flex justify-between"><span className="text-[var(--color-text-muted)]">Subtotal</span><span>{formatPrice(subtotal)}</span></div>
               <div className="flex justify-between"><span className="text-[var(--color-text-muted)]">Shipping</span><span>{shipping === 0 ? "FREE" : formatPrice(shipping)}</span></div>
-              <div className="flex justify-between"><span className="text-[var(--color-text-muted)]">Tax (est.)</span><span>{formatPrice(tax)}</span></div>
+              <div className="flex justify-between"><span className="text-[var(--color-text-muted)]">Tax (est.)</span><span>Calculated when payments open</span></div>
             </div>
             <div className="flex justify-between border-t border-[var(--color-border)] pt-4">
-              <span className="font-bold">Total</span>
+              <span className="font-bold">Estimated total</span>
               <span className="text-xl font-bold text-[var(--color-primary)]">{formatPrice(total)}</span>
             </div>
           </div>

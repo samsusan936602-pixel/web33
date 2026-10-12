@@ -63,12 +63,12 @@ export default function Header() {
 
           {/* Right Icons */}
           <div className="flex items-center gap-1">
-            <button
+            <Link href="/shop"
               className="p-2.5 transition-colors hover:text-[var(--color-accent)]"
               aria-label="Search"
             >
               <Search size={20} />
-            </button>
+            </Link>
             <Link
               href="/auth/login"
               className="p-2.5 transition-colors hover:text-[var(--color-accent)]"

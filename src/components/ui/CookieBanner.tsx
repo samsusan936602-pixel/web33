@@ -1,22 +1,24 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 
+function subscribe(callback: () => void) {
+  window.addEventListener("storage", callback);
+  return () => window.removeEventListener("storage", callback);
+}
+function isAcknowledged() {
+  try { return !!localStorage.getItem("chriszelvora-storage-notice"); } catch { return false; }
+}
 export default function CookieBanner() {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const consent = localStorage.getItem("detailforge-cookie-consent");
-    if (!consent) {
-      setVisible(true);
-    }
-  }, []);
+  const [dismissed, setDismissed] = useState(false);
+  const acknowledged = useSyncExternalStore(subscribe, isAcknowledged, () => true);
+  const visible = !dismissed && !acknowledged;
 
   const handleAccept = () => {
-    localStorage.setItem("detailforge-cookie-consent", "accepted");
-    setVisible(false);
+    try { localStorage.setItem("chriszelvora-storage-notice", "accepted"); } catch {}
+    setDismissed(true);
   };
 
   return (
@@ -32,7 +34,7 @@ export default function CookieBanner() {
           <div className="container-custom">
             <div className="flex flex-col md:flex-row items-center justify-between gap-4">
               <p className="text-sm text-white/80">
-                We use cookies to improve your experience. By continuing to browse, you agree to our{" "}
+                We use browser storage for your cart and local account. Read our{" "}
                 <Link href="/policies/cookie" className="underline text-[var(--color-accent)]">
                   Cookie Policy
                 </Link>

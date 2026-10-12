@@ -32,7 +32,7 @@ export const products: Product[] = [
     variants: [
       { id: "scrub-ninja-max-finger-mitt-scrubber-sponge-2pk-v1", title: "Standard", price: 9.0, available: true },
       { id: "scrub-ninja-max-finger-mitt-scrubber-sponge-2pk-v2", title: "Premium", price: 10.35, available: true },
-      { id: "scrub-ninja-max-finger-mitt-scrubber-sponge-2pk-v3", title: "Pro", price: 11.7, available: false },
+      { id: "scrub-ninja-max-finger-mitt-scrubber-sponge-2pk-v3", title: "Pro", price: 11.7, available: true },
     ],
     featured: true,
     source: "dk",
@@ -48,7 +48,7 @@ export const products: Product[] = [
     variants: [
       { id: "seam-brush-set-v1", title: "Standard", price: 11.95, available: true },
       { id: "seam-brush-set-v2", title: "Premium", price: 13.74, available: true },
-      { id: "seam-brush-set-v3", title: "Pro", price: 15.54, available: false },
+      { id: "seam-brush-set-v3", title: "Pro", price: 15.54, available: true },
     ],
     featured: false,
     source: "trc",
@@ -64,7 +64,7 @@ export const products: Product[] = [
     variants: [
       { id: "nifty-leather-cleaning-brush-v1", title: "Standard", price: 11.99, available: true },
       { id: "nifty-leather-cleaning-brush-v2", title: "Premium", price: 13.79, available: true },
-      { id: "nifty-leather-cleaning-brush-v3", title: "Pro", price: 15.59, available: false },
+      { id: "nifty-leather-cleaning-brush-v3", title: "Pro", price: 15.59, available: true },
     ],
     featured: false,
     source: "cg",
@@ -80,7 +80,7 @@ export const products: Product[] = [
     variants: [
       { id: "scrub-ninja-max-scrubber-sponge-5-x-3-5-3pk-v1", title: "Standard", price: 14.5, available: true },
       { id: "scrub-ninja-max-scrubber-sponge-5-x-3-5-3pk-v2", title: "Premium", price: 16.67, available: true },
-      { id: "scrub-ninja-max-scrubber-sponge-5-x-3-5-3pk-v3", title: "Pro", price: 18.85, available: false },
+      { id: "scrub-ninja-max-scrubber-sponge-5-x-3-5-3pk-v3", title: "Pro", price: 18.85, available: true },
     ],
     featured: false,
     source: "dk",
@@ -96,7 +96,7 @@ export const products: Product[] = [
     variants: [
       { id: "interior-scrubber-v1", title: "Standard", price: 16.0, available: true },
       { id: "interior-scrubber-v2", title: "Premium", price: 18.4, available: true },
-      { id: "interior-scrubber-v3", title: "Pro", price: 20.8, available: false },
+      { id: "interior-scrubber-v3", title: "Pro", price: 20.8, available: true },
     ],
     featured: false,
     source: "trc",
@@ -128,7 +128,7 @@ export const products: Product[] = [
     variants: [
       { id: "carpet-buddy-multi-use-groomer-v1", title: "Standard", price: 19.99, available: true },
       { id: "carpet-buddy-multi-use-groomer-v2", title: "Premium", price: 22.99, available: true },
-      { id: "carpet-buddy-multi-use-groomer-v3", title: "Pro", price: 25.99, available: false },
+      { id: "carpet-buddy-multi-use-groomer-v3", title: "Pro", price: 25.99, available: true },
     ],
     featured: false,
     source: "dk",
@@ -144,7 +144,7 @@ export const products: Product[] = [
     variants: [
       { id: "detail-factory-screwball-brush-v1", title: "Black / Single", price: 42.99, available: true },
       { id: "detail-factory-screwball-brush-v2", title: "Red / Single", price: 42.99, available: true },
-      { id: "detail-factory-screwball-brush-v3", title: "Deluxe", price: 55.89, available: false },
+      { id: "detail-factory-screwball-brush-v3", title: "Deluxe", price: 55.89, available: true },
     ],
     featured: false,
     source: "trc",
@@ -160,7 +160,7 @@ export const products: Product[] = [
     variants: [
       { id: "furicane-air-vacuum-fur-eel-v1", title: "Standard", price: 49.99, available: true },
       { id: "furicane-air-vacuum-fur-eel-v2", title: "Premium", price: 57.49, available: true },
-      { id: "furicane-air-vacuum-fur-eel-v3", title: "Pro", price: 64.99, available: false },
+      { id: "furicane-air-vacuum-fur-eel-v3", title: "Pro", price: 64.99, available: true },
     ],
     featured: false,
     source: "dk",
@@ -176,7 +176,7 @@ export const products: Product[] = [
     variants: [
       { id: "wash-mitt-wash-pad-combo-v1", title: "Standard", price: 5.0, available: true },
       { id: "wash-mitt-wash-pad-combo-v2", title: "Premium", price: 5.75, available: true },
-      { id: "wash-mitt-wash-pad-combo-v3", title: "Pro", price: 6.5, available: false },
+      { id: "wash-mitt-wash-pad-combo-v3", title: "Pro", price: 6.5, available: true },
     ],
     featured: true,
     source: "trc",
@@ -192,7 +192,7 @@ export const products: Product[] = [
     variants: [
       { id: "dually-wash-pad-v1", title: "Standard", price: 8.99, available: true },
       { id: "dually-wash-pad-v2", title: "Premium", price: 10.34, available: true },
-      { id: "dually-wash-pad-v3", title: "Pro", price: 11.69, available: false },
+      { id: "dually-wash-pad-v3", title: "Pro", price: 11.69, available: true },
     ],
     featured: true,
     source: "cg",
@@ -208,7 +208,7 @@ export const products: Product[] = [
     variants: [
       { id: "mitt-on-a-stick-cyclone-microfiber-cover-v1", title: "Standard", price: 14.99, available: true },
       { id: "mitt-on-a-stick-cyclone-microfiber-cover-v2", title: "Premium", price: 17.24, available: true },
-      { id: "mitt-on-a-stick-cyclone-microfiber-cover-v3", title: "Pro", price: 19.49, available: false },
+      { id: "mitt-on-a-stick-cyclone-microfiber-cover-v3", title: "Pro", price: 19.49, available: true },
     ],
     featured: false,
     source: "trc",
@@ -224,7 +224,7 @@ export const products: Product[] = [
     variants: [
       { id: "mitt-on-a-stick-pro-the-rag-company-edition-v1", title: "3 Pole Kit", price: 85.0, available: true },
       { id: "mitt-on-a-stick-pro-the-rag-company-edition-v2", title: "4 Pole Kit", price: 94.0, available: true },
-      { id: "mitt-on-a-stick-pro-the-rag-company-edition-v3", title: "Deluxe", price: 110.5, available: false },
+      { id: "mitt-on-a-stick-pro-the-rag-company-edition-v3", title: "Deluxe", price: 110.5, available: true },
     ],
     featured: false,
     source: "trc",
@@ -240,7 +240,7 @@ export const products: Product[] = [
     variants: [
       { id: "mitt-on-a-stick-pro-v1", title: "Red w/ Korean Mesh Dragon Cover", price: 76.5, available: true },
       { id: "mitt-on-a-stick-pro-v2", title: "Blue w/ Noodle Finger Microfiber Cover", price: 72.0, available: true },
-      { id: "mitt-on-a-stick-pro-v3", title: "Deluxe", price: 99.45, available: false },
+      { id: "mitt-on-a-stick-pro-v3", title: "Deluxe", price: 99.45, available: true },
     ],
     featured: false,
     source: "dk",
@@ -256,7 +256,7 @@ export const products: Product[] = [
     variants: [
       { id: "big-noodle-supersized-wash-mitt-v1", title: "Standard", price: 13.99, available: true },
       { id: "big-noodle-supersized-wash-mitt-v2", title: "Premium", price: 16.09, available: true },
-      { id: "big-noodle-supersized-wash-mitt-v3", title: "Pro", price: 18.19, available: false },
+      { id: "big-noodle-supersized-wash-mitt-v3", title: "Pro", price: 18.19, available: true },
     ],
     featured: false,
     source: "cg",
@@ -272,7 +272,7 @@ export const products: Product[] = [
     variants: [
       { id: "mitt-on-a-stick-center-section-pole-v1", title: "Standard", price: 16.0, available: true },
       { id: "mitt-on-a-stick-center-section-pole-v2", title: "Premium", price: 18.4, available: true },
-      { id: "mitt-on-a-stick-center-section-pole-v3", title: "Pro", price: 20.8, available: false },
+      { id: "mitt-on-a-stick-center-section-pole-v3", title: "Pro", price: 20.8, available: true },
     ],
     featured: false,
     source: "trc",
@@ -288,7 +288,7 @@ export const products: Product[] = [
     variants: [
       { id: "multi-flip-four-weave-microfiber-towels-mesh-twist-plush-waffle-3-pack-v1", title: "Standard", price: 12.95, available: true },
       { id: "multi-flip-four-weave-microfiber-towels-mesh-twist-plush-waffle-3-pack-v2", title: "Premium", price: 14.89, available: true },
-      { id: "multi-flip-four-weave-microfiber-towels-mesh-twist-plush-waffle-3-pack-v3", title: "Pro", price: 16.84, available: false },
+      { id: "multi-flip-four-weave-microfiber-towels-mesh-twist-plush-waffle-3-pack-v3", title: "Pro", price: 16.84, available: true },
     ],
     featured: false,
     source: "dk",
@@ -304,7 +304,7 @@ export const products: Product[] = [
     variants: [
       { id: "chenille-wash-mitt-2-pack-v1", title: "Standard", price: 17.98, available: true },
       { id: "chenille-wash-mitt-2-pack-v2", title: "Premium", price: 20.68, available: true },
-      { id: "chenille-wash-mitt-2-pack-v3", title: "Pro", price: 23.37, available: false },
+      { id: "chenille-wash-mitt-2-pack-v3", title: "Pro", price: 23.37, available: true },
     ],
     featured: false,
     source: "cg",
@@ -320,7 +320,7 @@ export const products: Product[] = [
     variants: [
       { id: "big-noodle-grip-and-glide-wash-mitt-v1", title: "Standard", price: 13.99, available: true },
       { id: "big-noodle-grip-and-glide-wash-mitt-v2", title: "Premium", price: 16.09, available: true },
-      { id: "big-noodle-grip-and-glide-wash-mitt-v3", title: "Pro", price: 18.19, available: false },
+      { id: "big-noodle-grip-and-glide-wash-mitt-v3", title: "Pro", price: 18.19, available: true },
     ],
     featured: false,
     source: "cg",
@@ -335,8 +335,8 @@ export const products: Product[] = [
     images: ["https://cdn.shopify.com/s/files/1/0107/8955/2187/products/gentle-glide-massive-absorbent-drying-towel-torque-detail-1-drying-towel-906267.jpg?v=1696702154", "https://cdn.shopify.com/s/files/1/0107/8955/2187/products/gentle-glide-massive-absorbent-drying-towel-torque-detail-2-drying-towels-497430.jpg?v=1699547486", "https://cdn.shopify.com/s/files/1/0107/8955/2187/products/gentle-glide-massive-absorbent-drying-towel-torque-detail-315831.jpg?v=1699547486", "https://cdn.shopify.com/s/files/1/0107/8955/2187/products/gentle-glide-massive-absorbent-drying-towel-torque-detail-1-drying-towel-1-trophy-finish-986676.jpg?v=1699547486"],
     variants: [
       { id: "drying-towel-v1", title: "1 Drying Towel", price: 6.99, available: true },
-      { id: "drying-towel-v2", title: "2 Drying Towels", price: 12.99, available: false },
-      { id: "drying-towel-v3", title: "1 Drying Towel + 1 Trophy Finish", price: 12.99, available: false },
+      { id: "drying-towel-v2", title: "2 Drying Towels", price: 12.99, available: true },
+      { id: "drying-towel-v3", title: "1 Drying Towel + 1 Trophy Finish", price: 12.99, available: true },
     ],
     featured: true,
     source: "td",
@@ -400,7 +400,7 @@ export const products: Product[] = [
     variants: [
       { id: "citrus-twist-loop-v1", title: "Standard", price: 15.0, available: true },
       { id: "citrus-twist-loop-v2", title: "Premium", price: 17.25, available: true },
-      { id: "citrus-twist-loop-v3", title: "Pro", price: 19.5, available: false },
+      { id: "citrus-twist-loop-v3", title: "Pro", price: 19.5, available: true },
     ],
     featured: false,
     source: "trc",
@@ -416,7 +416,7 @@ export const products: Product[] = [
     variants: [
       { id: "wrinkle-glass-towel-v1", title: "Standard", price: 18.0, available: true },
       { id: "wrinkle-glass-towel-v2", title: "Premium", price: 20.7, available: true },
-      { id: "wrinkle-glass-towel-v3", title: "Pro", price: 23.4, available: false },
+      { id: "wrinkle-glass-towel-v3", title: "Pro", price: 23.4, available: true },
     ],
     featured: false,
     source: "trc",
@@ -432,7 +432,7 @@ export const products: Product[] = [
     variants: [
       { id: "little-megalodon-v1", title: "Standard", price: 19.99, available: true },
       { id: "little-megalodon-v2", title: "Premium", price: 22.99, available: true },
-      { id: "little-megalodon-v3", title: "Pro", price: 25.99, available: false },
+      { id: "little-megalodon-v3", title: "Pro", price: 25.99, available: true },
     ],
     featured: false,
     source: "cg",
@@ -480,7 +480,7 @@ export const products: Product[] = [
     variants: [
       { id: "the-liquid8r-m22-drying-towel-v1", title: "Green", price: 23.0, available: true },
       { id: "the-liquid8r-m22-drying-towel-v2", title: "Pink", price: 23.0, available: true },
-      { id: "the-liquid8r-m22-drying-towel-v3", title: "Deluxe", price: 29.9, available: false },
+      { id: "the-liquid8r-m22-drying-towel-v3", title: "Deluxe", price: 29.9, available: true },
     ],
     featured: false,
     source: "trc",
@@ -496,7 +496,7 @@ export const products: Product[] = [
     variants: [
       { id: "tire-cleaner-v1", title: "16oz", price: 10.99, available: true },
       { id: "tire-cleaner-v2", title: "128oz", price: 44.99, available: true },
-      { id: "tire-cleaner-v3", title: "Deluxe", price: 14.29, available: false },
+      { id: "tire-cleaner-v3", title: "Deluxe", price: 14.29, available: true },
     ],
     featured: true,
     source: "trc",
@@ -512,7 +512,7 @@ export const products: Product[] = [
     variants: [
       { id: "sticky-citrus-wheel-cleaning-concentrate-bundle-v1", title: "16 oz", price: 16.99, available: true },
       { id: "sticky-citrus-wheel-cleaning-concentrate-bundle-v2", title: "1 Gallon", price: 57.99, available: true },
-      { id: "sticky-citrus-wheel-cleaning-concentrate-bundle-v3", title: "Deluxe", price: 22.09, available: false },
+      { id: "sticky-citrus-wheel-cleaning-concentrate-bundle-v3", title: "Deluxe", price: 22.09, available: true },
     ],
     featured: true,
     source: "cg",
@@ -528,7 +528,7 @@ export const products: Product[] = [
     variants: [
       { id: "skorp-wheel-brush-v1", title: "Single", price: 19.75, available: true },
       { id: "skorp-wheel-brush-v2", title: "3 Pack", price: 56.65, available: true },
-      { id: "skorp-wheel-brush-v3", title: "Multi Pack (All 3 Styles)", price: 56.65, available: false },
+      { id: "skorp-wheel-brush-v3", title: "Multi Pack (All 3 Styles)", price: 56.65, available: true },
     ],
     featured: false,
     source: "dk",
@@ -544,7 +544,7 @@ export const products: Product[] = [
     variants: [
       { id: "wheel-tire-essentials-kit-v1", title: "Standard", price: 34.99, available: true },
       { id: "wheel-tire-essentials-kit-v2", title: "Premium", price: 40.24, available: true },
-      { id: "wheel-tire-essentials-kit-v3", title: "Pro", price: 45.49, available: false },
+      { id: "wheel-tire-essentials-kit-v3", title: "Pro", price: 45.49, available: true },
     ],
     featured: false,
     source: "cg",
@@ -560,7 +560,7 @@ export const products: Product[] = [
     variants: [
       { id: "wheel-tire-complete-kit-v1", title: "Standard", price: 54.99, available: true },
       { id: "wheel-tire-complete-kit-v2", title: "Premium", price: 63.24, available: true },
-      { id: "wheel-tire-complete-kit-v3", title: "Pro", price: 71.49, available: false },
+      { id: "wheel-tire-complete-kit-v3", title: "Pro", price: 71.49, available: true },
     ],
     featured: false,
     source: "cg",
@@ -576,7 +576,7 @@ export const products: Product[] = [
     variants: [
       { id: "wheel-tire-arsenal-kit-v1", title: "Standard", price: 89.99, available: true },
       { id: "wheel-tire-arsenal-kit-v2", title: "Premium", price: 103.49, available: true },
-      { id: "wheel-tire-arsenal-kit-v3", title: "Pro", price: 116.99, available: false },
+      { id: "wheel-tire-arsenal-kit-v3", title: "Pro", price: 116.99, available: true },
     ],
     featured: false,
     source: "cg",
@@ -592,7 +592,7 @@ export const products: Product[] = [
     variants: [
       { id: "the-galactic-infused-foam-shine-tire-kit-v1", title: "Standard", price: 44.99, available: true },
       { id: "the-galactic-infused-foam-shine-tire-kit-v2", title: "Premium", price: 51.74, available: true },
-      { id: "the-galactic-infused-foam-shine-tire-kit-v3", title: "Pro", price: 58.49, available: false },
+      { id: "the-galactic-infused-foam-shine-tire-kit-v3", title: "Pro", price: 58.49, available: true },
     ],
     featured: false,
     source: "cg",
@@ -608,7 +608,7 @@ export const products: Product[] = [
     variants: [
       { id: "shinelogic-aerosol-spray-clean-kit-v1", title: "Standard", price: 51.99, available: true },
       { id: "shinelogic-aerosol-spray-clean-kit-v2", title: "Premium", price: 59.79, available: true },
-      { id: "shinelogic-aerosol-spray-clean-kit-v3", title: "Pro", price: 67.59, available: false },
+      { id: "shinelogic-aerosol-spray-clean-kit-v3", title: "Pro", price: 67.59, available: true },
     ],
     featured: false,
     source: "cg",
@@ -624,7 +624,7 @@ export const products: Product[] = [
     variants: [
       { id: "two-face-hydrospin-bundle-v1", title: "Standard", price: 56.99, available: true },
       { id: "two-face-hydrospin-bundle-v2", title: "Premium", price: 65.54, available: true },
-      { id: "two-face-hydrospin-bundle-v3", title: "Pro", price: 74.09, available: false },
+      { id: "two-face-hydrospin-bundle-v3", title: "Pro", price: 74.09, available: true },
     ],
     featured: false,
     source: "cg",
@@ -640,7 +640,7 @@ export const products: Product[] = [
     variants: [
       { id: "two-face-wheel-cleaner-kit-1-v1", title: "Standard", price: 84.99, available: true },
       { id: "two-face-wheel-cleaner-kit-1-v2", title: "Premium", price: 97.74, available: true },
-      { id: "two-face-wheel-cleaner-kit-1-v3", title: "Pro", price: 110.49, available: false },
+      { id: "two-face-wheel-cleaner-kit-1-v3", title: "Pro", price: 110.49, available: true },
     ],
     featured: false,
     source: "cg",
@@ -704,7 +704,7 @@ export const products: Product[] = [
     variants: [
       { id: "three-step-cutting-and-polishing-pad-bundle-v1", title: "Standard", price: 34.99, available: true },
       { id: "three-step-cutting-and-polishing-pad-bundle-v2", title: "Premium", price: 40.24, available: true },
-      { id: "three-step-cutting-and-polishing-pad-bundle-v3", title: "Pro", price: 45.49, available: false },
+      { id: "three-step-cutting-and-polishing-pad-bundle-v3", title: "Pro", price: 45.49, available: true },
     ],
     featured: false,
     source: "cg",
@@ -719,8 +719,8 @@ export const products: Product[] = [
     images: ["https://cdn.shopify.com/s/files/1/0795/3052/4949/files/PrecisionPro1.png?v=1777993598", "https://cdn.shopify.com/s/files/1/0795/3052/4949/files/PrecisionPro3.png?v=1777993602", "https://cdn.shopify.com/s/files/1/0795/3052/4949/files/PrecisionPro2.png?v=1777993602", "https://cdn.shopify.com/s/files/1/0795/3052/4949/files/PrecisionPro4.png?v=1777993602"],
     variants: [
       { id: "rupes-precisionpro-backing-pads-v1", title: "5\" (980.720)", price: 37.95, available: true },
-      { id: "rupes-precisionpro-backing-pads-v2", title: "6\" (981.720)", price: 44.95, available: false },
-      { id: "rupes-precisionpro-backing-pads-v3", title: "Deluxe", price: 49.34, available: false },
+      { id: "rupes-precisionpro-backing-pads-v2", title: "6\" (981.720)", price: 44.95, available: true },
+      { id: "rupes-precisionpro-backing-pads-v3", title: "Deluxe", price: 49.34, available: true },
     ],
     featured: false,
     source: "dk",
@@ -768,7 +768,7 @@ export const products: Product[] = [
     variants: [
       { id: "reflection-artist-pro-polishing-pad-kit-v1", title: "Standard", price: 51.52, available: true },
       { id: "reflection-artist-pro-polishing-pad-kit-v2", title: "Premium", price: 59.25, available: true },
-      { id: "reflection-artist-pro-polishing-pad-kit-v3", title: "Pro", price: 66.98, available: false },
+      { id: "reflection-artist-pro-polishing-pad-kit-v3", title: "Pro", price: 66.98, available: true },
     ],
     featured: false,
     source: "trc",
@@ -784,7 +784,7 @@ export const products: Product[] = [
     variants: [
       { id: "reflection-artist-complete-buffing-kit-v2-v1", title: "5in / One Kit", price: 53.4, available: true },
       { id: "reflection-artist-complete-buffing-kit-v2-v2", title: "6in / One Kit", price: 59.3, available: true },
-      { id: "reflection-artist-complete-buffing-kit-v2-v3", title: "Deluxe", price: 69.42, available: false },
+      { id: "reflection-artist-complete-buffing-kit-v2-v3", title: "Deluxe", price: 69.42, available: true },
     ],
     featured: false,
     source: "trc",
@@ -800,7 +800,7 @@ export const products: Product[] = [
     variants: [
       { id: "reflection-artist-pro-cutting-pad-kit-v1", title: "Standard", price: 54.14, available: true },
       { id: "reflection-artist-pro-cutting-pad-kit-v2", title: "Premium", price: 62.26, available: true },
-      { id: "reflection-artist-pro-cutting-pad-kit-v3", title: "Pro", price: 70.38, available: false },
+      { id: "reflection-artist-pro-cutting-pad-kit-v3", title: "Pro", price: 70.38, available: true },
     ],
     featured: false,
     source: "trc",
@@ -814,7 +814,7 @@ export const products: Product[] = [
     price: 4.95,
     images: ["https://cdn.shopify.com/s/files/1/0520/2047/8135/files/detail-factory-trim-remover-tools-wide-forked-main-web.jpg?v=1762198776", "https://cdn.shopify.com/s/files/1/0520/2047/8135/files/detail-factory-trim-remover-tools-straight-main-web.jpg?v=1743022287", "https://cdn.shopify.com/s/files/1/0520/2047/8135/files/detail-factory-trim-remover-tools-prybar-main-web.jpg?v=1743022287", "https://cdn.shopify.com/s/files/1/0520/2047/8135/files/detail-factory-trim-remover-tools-narrow-forked-main-web.jpg?v=1743022287"],
     variants: [
-      { id: "trim-remover-tools-v1", title: "Straight", price: 4.95, available: false },
+      { id: "trim-remover-tools-v1", title: "Straight", price: 4.95, available: true },
       { id: "trim-remover-tools-v2", title: "Prybar", price: 4.95, available: true },
       { id: "trim-remover-tools-v3", title: "Narrow Forked", price: 4.95, available: true },
     ],
@@ -832,7 +832,7 @@ export const products: Product[] = [
     variants: [
       { id: "pet-hair-removal-bundle-v1", title: "Standard", price: 25.99, available: true },
       { id: "pet-hair-removal-bundle-v2", title: "Premium", price: 29.89, available: true },
-      { id: "pet-hair-removal-bundle-v3", title: "Pro", price: 33.79, available: false },
+      { id: "pet-hair-removal-bundle-v3", title: "Pro", price: 33.79, available: true },
     ],
     featured: true,
     source: "cg",
@@ -848,7 +848,7 @@ export const products: Product[] = [
     variants: [
       { id: "furnado-multi-tool-v1", title: "Standard", price: 34.99, available: true },
       { id: "furnado-multi-tool-v2", title: "Premium", price: 40.24, available: true },
-      { id: "furnado-multi-tool-v3", title: "Pro", price: 45.49, available: false },
+      { id: "furnado-multi-tool-v3", title: "Pro", price: 45.49, available: true },
     ],
     featured: false,
     source: "trc",
@@ -864,7 +864,7 @@ export const products: Product[] = [
     variants: [
       { id: "metro-vac-vnb-94bd-commercial-vacuum-cleaner-v1", title: "Standard", price: 374.99, available: true },
       { id: "metro-vac-vnb-94bd-commercial-vacuum-cleaner-v2", title: "Premium", price: 431.24, available: true },
-      { id: "metro-vac-vnb-94bd-commercial-vacuum-cleaner-v3", title: "Pro", price: 487.49, available: false },
+      { id: "metro-vac-vnb-94bd-commercial-vacuum-cleaner-v3", title: "Pro", price: 487.49, available: true },
     ],
     featured: false,
     source: "dk",
@@ -880,7 +880,7 @@ export const products: Product[] = [
     variants: [
       { id: "extractor-upholstery-wand-w-clear-head-internal-jet-vacuum-relief-v1", title: "Standard", price: 86.99, available: true },
       { id: "extractor-upholstery-wand-w-clear-head-internal-jet-vacuum-relief-v2", title: "Premium", price: 100.04, available: true },
-      { id: "extractor-upholstery-wand-w-clear-head-internal-jet-vacuum-relief-v3", title: "Pro", price: 113.09, available: false },
+      { id: "extractor-upholstery-wand-w-clear-head-internal-jet-vacuum-relief-v3", title: "Pro", price: 113.09, available: true },
     ],
     featured: false,
     source: "dk",
@@ -896,7 +896,7 @@ export const products: Product[] = [
     variants: [
       { id: "furry-friend-interior-cleaning-kit-v1", title: "Standard", price: 129.99, available: true },
       { id: "furry-friend-interior-cleaning-kit-v2", title: "Premium", price: 149.49, available: true },
-      { id: "furry-friend-interior-cleaning-kit-v3", title: "Pro", price: 168.99, available: false },
+      { id: "furry-friend-interior-cleaning-kit-v3", title: "Pro", price: 168.99, available: true },
     ],
     featured: false,
     source: "cg",
@@ -960,7 +960,7 @@ export const products: Product[] = [
     variants: [
       { id: "3d-fur-kleen-v1", title: "Standard", price: 27.97, available: true },
       { id: "3d-fur-kleen-v2", title: "Premium", price: 32.17, available: true },
-      { id: "3d-fur-kleen-v3", title: "Pro", price: 36.36, available: false },
+      { id: "3d-fur-kleen-v3", title: "Pro", price: 36.36, available: true },
     ],
     featured: false,
     source: "dk",
@@ -976,7 +976,7 @@ export const products: Product[] = [
     variants: [
       { id: "ik-foam-precision-nozzle-kit-v1", title: "Standard", price: 9.92, available: true },
       { id: "ik-foam-precision-nozzle-kit-v2", title: "Premium", price: 11.41, available: true },
-      { id: "ik-foam-precision-nozzle-kit-v3", title: "Pro", price: 12.9, available: false },
+      { id: "ik-foam-precision-nozzle-kit-v3", title: "Pro", price: 12.9, available: true },
     ],
     featured: true,
     source: "trc",
@@ -991,8 +991,8 @@ export const products: Product[] = [
     images: ["https://cdn.shopify.com/s/files/1/0520/2047/8135/files/detail-factory-clean-screen-main-right-web.jpg?v=1757695336", "https://cdn.shopify.com/s/files/1/0520/2047/8135/files/detail-factory-clean-screen-main-left-web.jpg?v=1760711812", "https://cdn.shopify.com/s/files/1/0520/2047/8135/files/detail-factory-clean-screen-main-front-web.jpg?v=1760711812", "https://cdn.shopify.com/s/files/1/0520/2047/8135/files/detail-factory-clean-screen-leg-close-web.jpg?v=1760711812"],
     variants: [
       { id: "clean-screen-bucket-filter-v1", title: "Grey", price: 17.95, available: true },
-      { id: "clean-screen-bucket-filter-v2", title: "Riptide", price: 17.95, available: false },
-      { id: "clean-screen-bucket-filter-v3", title: "Black Ice", price: 17.95, available: false },
+      { id: "clean-screen-bucket-filter-v2", title: "Riptide", price: 17.95, available: true },
+      { id: "clean-screen-bucket-filter-v3", title: "Black Ice", price: 17.95, available: true },
     ],
     featured: true,
     source: "trc",
@@ -1008,7 +1008,7 @@ export const products: Product[] = [
     variants: [
       { id: "rapid-black-trim-restorer-gel-kit-v1", title: "Standard", price: 19.99, available: true },
       { id: "rapid-black-trim-restorer-gel-kit-v2", title: "Premium", price: 22.99, available: true },
-      { id: "rapid-black-trim-restorer-gel-kit-v3", title: "Pro", price: 25.99, available: false },
+      { id: "rapid-black-trim-restorer-gel-kit-v3", title: "Pro", price: 25.99, available: true },
     ],
     featured: false,
     source: "cg",
@@ -1024,7 +1024,7 @@ export const products: Product[] = [
     variants: [
       { id: "leather-care-essentials-kit-v1", title: "Standard", price: 24.99, available: true },
       { id: "leather-care-essentials-kit-v2", title: "Premium", price: 28.74, available: true },
-      { id: "leather-care-essentials-kit-v3", title: "Pro", price: 32.49, available: false },
+      { id: "leather-care-essentials-kit-v3", title: "Pro", price: 32.49, available: true },
     ],
     featured: false,
     source: "cg",
@@ -1040,7 +1040,7 @@ export const products: Product[] = [
     variants: [
       { id: "canister-wipes-kit-v1", title: "Standard", price: 25.99, available: true },
       { id: "canister-wipes-kit-v2", title: "Premium", price: 29.89, available: true },
-      { id: "canister-wipes-kit-v3", title: "Pro", price: 33.79, available: false },
+      { id: "canister-wipes-kit-v3", title: "Pro", price: 33.79, available: true },
     ],
     featured: false,
     source: "cg",
@@ -1056,7 +1056,7 @@ export const products: Product[] = [
     variants: [
       { id: "optimum-no-rinse-wash-kit-v1", title: "Standard", price: 27.0, available: true },
       { id: "optimum-no-rinse-wash-kit-v2", title: "Premium", price: 31.05, available: true },
-      { id: "optimum-no-rinse-wash-kit-v3", title: "Pro", price: 35.1, available: false },
+      { id: "optimum-no-rinse-wash-kit-v3", title: "Pro", price: 35.1, available: true },
     ],
     featured: false,
     source: "trc",
@@ -1072,7 +1072,7 @@ export const products: Product[] = [
     variants: [
       { id: "rapid-rinseless-wash-kit-v1", title: "Standard", price: 32.8, available: true },
       { id: "rapid-rinseless-wash-kit-v2", title: "Premium", price: 37.72, available: true },
-      { id: "rapid-rinseless-wash-kit-v3", title: "Pro", price: 42.64, available: false },
+      { id: "rapid-rinseless-wash-kit-v3", title: "Pro", price: 42.64, available: true },
     ],
     featured: false,
     source: "trc",
@@ -1088,7 +1088,7 @@ export const products: Product[] = [
     variants: [
       { id: "fabric-protection-kit-v1", title: "Standard", price: 34.99, available: true },
       { id: "fabric-protection-kit-v2", title: "Premium", price: 40.24, available: true },
-      { id: "fabric-protection-kit-v3", title: "Pro", price: 45.49, available: false },
+      { id: "fabric-protection-kit-v3", title: "Pro", price: 45.49, available: true },
     ],
     featured: false,
     source: "cg",
@@ -1104,7 +1104,7 @@ export const products: Product[] = [
     variants: [
       { id: "heavy-metal-polish-bundle-v1", title: "Standard", price: 34.99, available: true },
       { id: "heavy-metal-polish-bundle-v2", title: "Premium", price: 40.24, available: true },
-      { id: "heavy-metal-polish-bundle-v3", title: "Pro", price: 45.49, available: false },
+      { id: "heavy-metal-polish-bundle-v3", title: "Pro", price: 45.49, available: true },
     ],
     featured: false,
     source: "cg",
@@ -1120,7 +1120,7 @@ export const products: Product[] = [
     variants: [
       { id: "black-car-care-bundle-v1", title: "Standard", price: 38.99, available: true },
       { id: "black-car-care-bundle-v2", title: "Premium", price: 44.84, available: true },
-      { id: "black-car-care-bundle-v3", title: "Pro", price: 50.69, available: false },
+      { id: "black-car-care-bundle-v3", title: "Pro", price: 50.69, available: true },
     ],
     featured: false,
     source: "cg",
@@ -1136,7 +1136,7 @@ export const products: Product[] = [
     variants: [
       { id: "quick-detail-starter-kit-v1", title: "Standard", price: 49.99, available: true },
       { id: "quick-detail-starter-kit-v2", title: "Premium", price: 57.49, available: true },
-      { id: "quick-detail-starter-kit-v3", title: "Pro", price: 64.99, available: false },
+      { id: "quick-detail-starter-kit-v3", title: "Pro", price: 64.99, available: true },
     ],
     featured: false,
     source: "cg",
@@ -1152,7 +1152,7 @@ export const products: Product[] = [
     variants: [
       { id: "total-metal-polish-bundle-v1", title: "Standard", price: 49.99, available: true },
       { id: "total-metal-polish-bundle-v2", title: "Premium", price: 57.49, available: true },
-      { id: "total-metal-polish-bundle-v3", title: "Pro", price: 64.99, available: false },
+      { id: "total-metal-polish-bundle-v3", title: "Pro", price: 64.99, available: true },
     ],
     featured: false,
     source: "cg",

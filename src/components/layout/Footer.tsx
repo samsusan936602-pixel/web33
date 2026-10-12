@@ -23,6 +23,7 @@ export default function Footer() {
             <p className="mt-3 max-w-[17rem] text-sm leading-6 text-white/60">
               Purposeful tools for a cleaner, calmer detailing routine.
             </p>
+            <address className="mt-3 text-xs leading-5 text-white/60 not-italic">{siteConfig.companyName}<br />{siteConfig.address}<br /><a href={`mailto:${siteConfig.email}`} className="hover:underline">{siteConfig.email}</a></address>
           </div>
 
           <div className="xl:col-span-2">
@@ -74,7 +75,7 @@ export default function Footer() {
           <p className="text-xs leading-5 text-white/45">
             &copy; {new Date().getFullYear()} {siteConfig.companyName}. All rights reserved.
           </p>
-          <PaymentIcons />
+          <div><PaymentIcons /><p className="mt-2 text-xs text-white/60">Payment options preview · Online payments opening soon</p></div>
         </div>
       </div>
     </footer>

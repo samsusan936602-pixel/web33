@@ -47,3 +47,6 @@ preview-*.txt
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Retained local deployment credentials
+/LOCAL-DEPLOYMENT/

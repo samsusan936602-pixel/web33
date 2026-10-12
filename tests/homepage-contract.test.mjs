@@ -63,7 +63,8 @@ test("checkout includes a dedicated, client-side card-details step", async () =>
   assert.match(source, /Card number/);
   assert.match(source, /Expiration date/);
   assert.match(source, /Security code/);
-  assert.match(source, /autoComplete="cc-number"/);
-  assert.match(source, /inputMode="numeric"/);
-  assert.match(source, /<PaymentIcons cardOnly \/>/);
+  assert.match(source, /<fieldset disabled/);
+  assert.doesNotMatch(source, /autoComplete="cc-number"/);
+  assert.match(source, /<PaymentIcons \/>/);
+  assert.doesNotMatch(source, /clearCart\(\)|router.push\("\/checkout\/confirmation"\)/);
 });

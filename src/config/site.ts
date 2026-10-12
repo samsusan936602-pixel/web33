@@ -1,14 +1,14 @@
 import { Brush, Hand, Layers, CircleDot, Sparkles, Wind, Package } from "lucide-react";
 
 export const siteConfig = {
-  name: "DetailForge",
+  name: "CHRIS ZELVORA",
   tagline: "Professional Car Detailing Tools & Kits",
   description: "Premium car detailing tools, brushes, wash mitts, drying towels, wheel cleaning tools, polishing pads, and complete care kits for professional results.",
-  url: "https://detailforge.com",
-  email: "[CONTACT_EMAIL]",
-  phone: "[CONTACT_PHONE]",
-  address: "[COMPANY_ADDRESS]",
-  companyName: "[COMPANY_NAME]",
+  url: "https://chriszelvora.com",
+  email: "support@chriszelvora.com",
+  phone: "",
+  address: "340 400 S, Provo, UT 84606, Utah County, United States",
+  companyName: "CHRIS ZELVORA INC",
   freeShippingThreshold: 75,
   returnWindowDays: 7,
   warrantyElectronics: 12,

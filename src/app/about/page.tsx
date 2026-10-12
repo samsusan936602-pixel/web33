@@ -56,7 +56,7 @@ export default function AboutPage() {
       <div className="mt-12 border-t border-[var(--color-border)] pt-8 text-sm text-[var(--color-text-muted)]">
         <p>{siteConfig.companyName}</p>
         <p>{siteConfig.address}</p>
-        <p>Email: {siteConfig.email} | Phone: {siteConfig.phone}</p>
+        <p>Email: {siteConfig.email}</p>
       </div>
     </div>
   );

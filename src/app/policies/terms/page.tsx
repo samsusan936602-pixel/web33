@@ -15,7 +15,7 @@ export default function TermsPage() {
         <li>Use the Site in any way that violates applicable laws or regulations</li>
         <li>Attempt to gain unauthorized access to our systems or data</li>
         <li>Interfere with or disrupt the Site&apos;s operation</li>
-        <li>Use automated tools to scrape or copy our content without permission</li>
+        <li>Use automated tools in ways that disrupt site availability</li>
         <li>Make false or misleading orders</li>
       </ul>
 
@@ -23,7 +23,7 @@ export default function TermsPage() {
       <p>We strive to display accurate product information and pricing. However, errors may occur. We reserve the right to correct errors and update product information at any time without prior notice. If you place an order at an incorrect price, we may cancel the order and notify you.</p>
 
       <h2>Orders and Payment</h2>
-      <p>When you place an order, you authorize us to charge the payment method provided. We reserve the right to refuse or cancel any order at our discretion. All orders are subject to availability.</p>
+      <p>Online payments are not currently open. You may browse products, add items to your cart, and review checkout, but no order is submitted and no charge is made. Payment logos show planned options only. Shipping and tax figures are estimates until payment processing becomes available.</p>
 
       <h2>Intellectual Property</h2>
       <p>All content on this Site, including text, graphics, logos, images, and software, is the property of {siteConfig.companyName} or its licensors and is protected by copyright and trademark laws. You may not use, reproduce, or distribute our content without written permission.</p>

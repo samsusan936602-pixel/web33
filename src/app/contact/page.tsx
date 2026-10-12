@@ -22,11 +22,7 @@ export default function ContactPage() {
           <div className="space-y-5 text-sm leading-6">
             <div>
               <p className="font-semibold text-[var(--color-text-muted)]">Email</p>
-              <p>{siteConfig.email}</p>
-            </div>
-            <div>
-              <p className="font-semibold text-[var(--color-text-muted)]">Phone</p>
-              <p>{siteConfig.phone}</p>
+              <a href={`mailto:${siteConfig.email}`} className="underline">{siteConfig.email}</a>
             </div>
             <div>
               <p className="font-semibold text-[var(--color-text-muted)]">Address</p>

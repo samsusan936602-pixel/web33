@@ -8,6 +8,8 @@ export const metadata: Metadata = {
 };
 
 const faqs = [
+  { q: "Can I pay for an order now?", a: "You can browse all products, build a cart, and review checkout. Online payments are not open yet. Payment logos are a preview; no charge or order is created." },
+  { q: "Where is my account stored?", a: "Your account is saved only in this browser on this device. It does not sync to other devices. Clearing site data removes it, and email password recovery is unavailable." },
   {
     q: "How long does shipping take?",
     a: "Standard shipping takes 3-5 business days within the continental US. Express shipping (2-3 business days) and Overnight (1 business day) are also available. Orders are processed within 1-2 business days.",
@@ -34,7 +36,7 @@ const faqs = [
   },
   {
     q: "How can I contact customer support?",
-    a: `You can reach us by email at ${siteConfig.email} or by phone at ${siteConfig.phone}. Our support hours are Monday through Friday, 9 AM to 5 PM EST.`,
+    a: `You can reach us by email at ${siteConfig.email}. Our support hours are Monday through Friday, 9 AM to 5 PM EST.`,
   },
   {
     q: "What kinds of products do you carry?",

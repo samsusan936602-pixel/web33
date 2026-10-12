@@ -1,4 +1,5 @@
 import PolicyLayout, { generatePolicyMetadata } from "@/components/layout/PolicyLayout";
+import { siteConfig } from "@/config/site";
 
 export const metadata = generatePolicyMetadata("Proposition 65 Warning");
 
@@ -10,7 +11,7 @@ export default function Prop65Page() {
 
       <div className="bg-yellow-50 border-l-4 border-yellow-400 p-4 my-6">
         <p className="font-bold">WARNING:</p>
-        <p>Some products sold by DetailForge may contain chemicals known to the State of California to cause cancer, birth defects, or other reproductive harm.</p>
+        <p>Some products sold by {siteConfig.name} may contain chemicals known to the State of California to cause cancer, birth defects, or other reproductive harm.</p>
       </div>
 
       <h2>What Is Proposition 65?</h2>
